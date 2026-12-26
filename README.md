@@ -67,7 +67,7 @@ It prints the lines to put in your `config.toml`. It doesn't change that file fo
 
 | Where | Status |
 | --- | --- |
-| Claude Code | Tested with the sample office. It used the right tools, and when asked to approve a bill with a changed bank account, it refused and said to phone. |
+| Claude Code | Tested. It read a new sample bill and a new request, and answered questions about the sample office. It used the right tools, and when asked to approve a bill with a changed bank account, it refused and said to phone. |
 | OpenJarvis | Not tested in the app yet. The tests here send the same messages its own code sends. |
 | OpenUltron, command line and chat | Not tested in the app yet. It uses the same tool code as OpenJarvis. |
 | OpenUltron, voice orb | Doesn't work. The orb has a fixed set of tools and can't load others yet. |
