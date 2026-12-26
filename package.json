@@ -1,0 +1,28 @@
+{
+  "name": "give-it-a-job",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Business skills for the AI assistant you already have: a morning brief, supplier bills and customer quotes.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "office": "node --disable-warning=ExperimentalWarning src/cli.ts",
+    "setup": "node --disable-warning=ExperimentalWarning src/cli.ts setup",
+    "demo": "node --disable-warning=ExperimentalWarning src/cli.ts demo",
+    "brief": "node --disable-warning=ExperimentalWarning src/cli.ts brief",
+    "review": "node --disable-warning=ExperimentalWarning src/cli.ts review",
+    "connect": "node --disable-warning=ExperimentalWarning src/cli.ts connect",
+    "doctor": "node --disable-warning=ExperimentalWarning src/cli.ts doctor",
+    "bills": "node --disable-warning=ExperimentalWarning src/cli.ts bills",
+    "quotes": "node --disable-warning=ExperimentalWarning src/cli.ts quotes",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --disable-warning=ExperimentalWarning --test \"tests/**/*.test.ts\"",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

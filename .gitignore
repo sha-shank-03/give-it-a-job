@@ -1,0 +1,9 @@
+node_modules/
+# The two agents are downloaded here by "npm run setup".
+agents/
+# Your own bills, customers and settings live here. They must never be committed.
+my-office/
+demo-office/
+.env
+*.log
+.DS_Store

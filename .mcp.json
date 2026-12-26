@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "give-it-a-job": {
+      "command": "node",
+      "args": ["--disable-warning=ExperimentalWarning", "src/server.ts"]
+    }
+  }
+}
