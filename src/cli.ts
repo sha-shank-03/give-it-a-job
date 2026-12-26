@@ -15,6 +15,7 @@ const HELP = `Business skills for the AI assistant you already have.
   npm run review            Open the pages where you say yes or no
   npm run connect -- claude Connect Claude Code, in any folder
   npm run connect -- jarvis Connect OpenJarvis or OpenUltron
+  npm run connect -- deepseek   Connect DeepSeek Harness
   npm run doctor            Check that everything works
 
   npm run office -- ask <job> ['{"bill": 8}']
@@ -75,7 +76,28 @@ Then restart it and try:
 
 Why the [tools] line matters: the usual settings also give the assistant a command line on your computer. Bills and emails come from strangers, so this list leaves that out. Add other tools only if you need them.${to === "ultron" ? "\n\nThis works in OpenUltron's command line and chat page. Its voice orb has a fixed set of tools and can't use this yet." : ""}`);
   }
-  throw new OfficeError("Say what to connect: npm run connect -- claude, or npm run connect -- jarvis.");
+  if (to === "deepseek" || to === "dsh") {
+    const path = join(folder, "deepseek-harness.yml");
+    loadSettings(folder);
+    // Every value is written as JSON, which YAML reads as it is, so a path with spaces or backslashes stays whole.
+    const yaml = ["# Made by npm run connect -- deepseek. It gives DeepSeek Harness the Give It a Job tools.", "- insert:", "    - id: give-it-a-job", "      name: '@deepseek-ai/dsh-mcp-client'", "      config:", "        serverName: give-it-a-job", "        transport: stdio", `        command: ${JSON.stringify(process.execPath)}`, `        args: ${JSON.stringify(serverArgs)}`];
+    writeFileSync(path, `${yaml.join("\n")}\n`);
+    return print(`Start DeepSeek Harness from the give-it-a-job folder, with the tools added:
+
+  cd "${ROOT.replace(/[\\/]$/, "")}"
+  npx @deepseek-ai/dsh web --patch "${path}"
+
+Keep --patch right after "web". Choose the give-it-a-job folder as the workspace, so it finds the three skills. Then ask: What needs me today?
+
+To have the tools every time, save a copy of that file as cordis.patch.yml in the .dsh folder of your home folder. If a file with that name is already there, add these lines to it instead.
+
+Good to know:
+- For questions, pick Read Only under the message box. The tools still work in it, and the assistant's own commands can't change your files.
+- Close the review pages when you have decided. The assistant has a command line and can reach them while they are open, in Read Only too.
+- What the tools answer goes to the AI model you chose there. With the usual setting, that is DeepSeek.
+- DeepSeek Harness sends usage data to its maker. Set DSH_TELEMETRY_MODE=DISABLED before you start it to turn that off.`);
+  }
+  throw new OfficeError("Say what to connect: npm run connect -- claude, jarvis or deepseek.");
 }
 
 async function doctor() {

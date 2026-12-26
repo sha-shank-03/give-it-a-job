@@ -1,6 +1,6 @@
 # Give It a Job
 
-You installed an AI assistant. Now give it a job. This pack lets Claude Code, OpenJarvis or OpenUltron check your supplier bills, quote your customers and tell you each morning what needs you.
+You installed an AI assistant. Now give it a job. This pack lets Claude Code, DeepSeek Harness, OpenJarvis or OpenUltron check your supplier bills, quote your customers and tell you each morning what needs you.
 
 ![Someone asks if a bill is safe to pay. The assistant says no, because the bank account on it has changed, and tells them to phone the supplier](docs/safe-to-pay.png)
 
@@ -50,6 +50,22 @@ To use it from any folder, run this and follow what it prints:
 npm run connect -- claude
 ```
 
+### DeepSeek Harness
+
+Run `npm run setup`, then:
+
+```bash
+npm run connect -- deepseek
+```
+
+It writes a small settings file and prints the command that starts DeepSeek Harness with the tools added. It doesn't change DeepSeek Harness's own files. Open the give-it-a-job folder as the workspace, so the three skills are found too.
+
+- **Use Read Only for questions.** Pick it under the message box. The tools still work, and the assistant's own commands can't change your files.
+- **Close the review pages when you have decided.** DeepSeek Harness gives the assistant a command line, and it can reach those pages while they are open.
+- **It is an early preview.** Its makers say it has had no security check yet, so try it with the sample office first.
+
+DeepSeek Harness itself needs Node.js 24.22 or newer.
+
 ### OpenJarvis and OpenUltron
 
 Run `npm run setup`, then:
@@ -68,6 +84,8 @@ It prints the lines to put in your `config.toml`. It doesn't change that file fo
 | Where | Status |
 | --- | --- |
 | Claude Code | Tested. It read a new sample bill and a new request, and answered questions about the sample office. It used the right tools, and when asked to approve a bill with a changed bank account, it refused and said to phone. |
+| DeepSeek Harness 0.3.0-rc.4, in the browser and from the command line | Tested on Linux with a stand-in for the AI model, not with a real one. It loaded all seven tools, the three skills and the safety rules, and showed the morning brief in Read Only mode. Whether DeepSeek's models pick the right tool isn't tested yet. |
+| DeepSeek Harness, desktop app | Not tested yet. |
 | OpenJarvis | Not tested in the app yet. The tests here send the same messages its own code sends. |
 | OpenUltron, command line and chat | Not tested in the app yet. It uses the same tool code as OpenJarvis. |
 | OpenUltron, voice orb | Doesn't work. The orb has a fixed set of tools and can't load others yet. |
@@ -87,7 +105,7 @@ Then:
 2. Put your customers' emails and files in `my-office/customers/requests`, your price list in `my-office/customers/price-list.csv`, and your business details in `my-office/customers/settings.json`.
 3. Have the new files read. There are two ways.
    - **With Claude Code, no API key needed.** Open this folder in it and say "read my new bills and requests".
-   - **With the Claude API.** This is the way for OpenJarvis and OpenUltron, because their own model isn't used to read documents. Set `paid_reading` to `true` in `my-office/office.json`, then sign in with `ant auth login`, or put `ANTHROPIC_API_KEY=your-key` in a file named `.env` in both `agents/invoice-agent` and `agents/quote-agent`. It is off at first because each file costs a little.
+   - **With the Claude API.** This is the way for OpenJarvis, OpenUltron and DeepSeek Harness, because their own models aren't used to read documents. Set `paid_reading` to `true` in `my-office/office.json`, then sign in with `ant auth login`, or put `ANTHROPIC_API_KEY=your-key` in a file named `.env` in both `agents/invoice-agent` and `agents/quote-agent`. It is off at first because each file costs a little.
 4. Ask what needs you, then decide on the review pages:
 
 ```bash
@@ -110,7 +128,7 @@ The two folders come with example settings. For every setting, see the [invoice 
 
 They use the Model Context Protocol, so other assistants that support it should work too. The command to start the server is in what `npm run connect -- claude` prints.
 
-There is also a skill file for each job in `.claude/skills`. Claude Code finds them by itself.
+There is also a skill file for each job in `.claude/skills`, where Claude Code finds them by itself. `.agents/skills` holds the same files for DeepSeek Harness.
 
 ## Good to know
 
@@ -137,6 +155,6 @@ npm run check
 
 The tests cover every sample bill and request in both agents, the exchange with an assistant, and that no tool can change a decision.
 
-Give It a Job isn't connected to or endorsed by OpenJarvis, OpenUltron or Anthropic.
+Give It a Job isn't connected to or endorsed by OpenJarvis, OpenUltron, DeepSeek or Anthropic.
 
 MIT license.
