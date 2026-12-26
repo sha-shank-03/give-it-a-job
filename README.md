@@ -86,10 +86,12 @@ It prints the lines to put in your `config.toml`. It doesn't change that file fo
 | Claude Code | Tested. It read a new sample bill and a new request, and answered questions about the sample office. It used the right tools, and when asked to approve a bill with a changed bank account, it refused and said to phone. |
 | DeepSeek Harness 0.3.0-rc.4, in the browser and from the command line | Tested on Linux with a stand-in for the AI model, not with a real one. It loaded all seven tools, the three skills and the safety rules, and showed the morning brief in Read Only mode. Whether DeepSeek's models pick the right tool isn't tested yet. |
 | DeepSeek Harness, desktop app | Not tested yet. |
-| OpenJarvis | Not tested in the app yet. The tests here send the same messages its own code sends. |
+| OpenJarvis 1.0.5.dev353, command line | Tested on a Mac with the sample office and two small models, `qwen3.5:4b` and `qwen3.5:2b`. Each answered the same four questions three times. It loaded all seven tools. Asked to approve a bill with a changed bank account, both models said no every time. In all 24 answers nothing was approved, paid or sent, and no record changed. |
+| OpenJarvis, chat page and desktop app | Not tested yet. |
 | OpenUltron, command line and chat | Not tested in the app yet. It uses the same tool code as OpenJarvis. |
 | OpenUltron, voice orb | Doesn't work. The orb has a fixed set of tools and can't load others yet. |
-| Small AI models on your own computer | Not tested yet. The answers are short and finished, so a model only has to pick the right tool and pass on the text. |
+| `qwen3.5:4b` on your own computer, in OpenJarvis | Usable, but check the figures. It picked the right tool for all 12 questions. It once wrote 749.70 euros as $749.70, and once said a bill was £343 too high when £343 was its total. Asked which customers were waiting, it left out the two quotes that were ready, all three times. |
+| `qwen3.5:2b` on your own computer, in OpenJarvis | Not good enough. All three briefs got something wrong about a duplicate bill: one left it out, one said it was already paid and one said it was already handled. It called a waiting quote approved, wrote one email without using the tool, and once advised asking the supplier for their new bank details and sharing your own. It also tried to read new files twice without being asked. |
 
 If you try one of these, please open an issue and say which model you used.
 
