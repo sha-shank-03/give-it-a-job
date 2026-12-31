@@ -17,7 +17,7 @@ You installed an AI assistant. Now give it a job. This pack lets Claude Code, De
 You need [Node.js](https://nodejs.org) 22.18 or newer, and Git. The demo needs no account and sends nothing anywhere.
 
 ```bash
-git clone https://github.com/sha-shank-03/give-it-a-job.git
+git clone https://github.com/moonbyteai/give-it-a-job.git
 cd give-it-a-job
 npm run demo
 ```
@@ -114,7 +114,7 @@ Then:
 npm run review
 ```
 
-The two folders come with example settings. For every setting, see the [invoice agent](https://github.com/sha-shank-03/invoice-agent) and the [quote agent](https://github.com/sha-shank-03/quote-agent). This pack downloads both, at the exact versions it was tested with.
+The two folders come with example settings. For every setting, see the [invoice agent](https://github.com/moonbyteai/invoice-agent) and the [quote agent](https://github.com/moonbyteai/quote-agent). This pack downloads both, at the exact versions it was tested with.
 
 ## The tools
 

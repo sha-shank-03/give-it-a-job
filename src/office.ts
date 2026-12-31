@@ -6,8 +6,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 export const ROOT = fileURLToPath(new URL("..", import.meta.url));
 /** The exact versions this pack was tested with. */
 export const AGENTS = {
-  bills: { name: "invoice-agent", url: "https://github.com/sha-shank-03/invoice-agent.git", commit: "c1651d70ac6b816579defa69e14449717bfda5c2" },
-  quotes: { name: "quote-agent", url: "https://github.com/sha-shank-03/quote-agent.git", commit: "068ebc6040ac9d00530f9bfa887edd981f9aab94" },
+  bills: { name: "invoice-agent", url: "https://github.com/moonbyteai/invoice-agent.git", commit: "c1651d70ac6b816579defa69e14449717bfda5c2" },
+  quotes: { name: "quote-agent", url: "https://github.com/moonbyteai/quote-agent.git", commit: "068ebc6040ac9d00530f9bfa887edd981f9aab94" },
 } as const;
 export type Side = keyof typeof AGENTS;
 export const agentFolder = (side: Side) => join(process.env.JOB_AGENTS_FOLDER ?? join(ROOT, "agents"), AGENTS[side].name);
